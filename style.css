@@ -1,0 +1,169 @@
+/* General Styling */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-image: linear-gradient(to top, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+    overflow: hidden;
+}
+
+.container {
+    background-color: rgba(255, 255, 255, 0.5);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+/* Slide Styling */
+.slide { display: none; animation: fadeIn 0.8s ease-in-out; }
+.slide.active { display: block; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Element Styling */
+h2, h3 { color: #5D4363; }
+button {
+    background-color: #ff74a4;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 116, 164, 0.4);
+    margin-top: 15px;
+}
+button:hover { background-color: #ff5c93; transform: translateY(-3px); }
+input[type="text"] {
+    width: 80%; padding: 12px; margin: 20px 0; border: 2px solid #ffc2d8;
+    border-radius: 8px; font-size: 1rem; text-align: center; font-family: 'Poppins', sans-serif;
+}
+input[type="text"]:focus { outline: none; border-color: #ff74a4; }
+
+/* Slide 2: Typewriter Styles */
+.header-gif { width: 150px; margin-bottom: 10px; }
+.greeting-header { margin-bottom: 20px; }
+.message-box {
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    min-height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+}
+#typed-message { font-size: 1.1rem; }
+.hidden { display: none; }
+#reveal-surprise-btn { display: none; }
+
+/* --- NEW STYLES: Slide 3 - Letter and Cake --- */
+.letter-container {
+    background: #fffaf0;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+    animation: slideInUp 1s ease-out;
+}
+.letter-content {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.4rem;
+    color: #5d5d5d;
+    text-align: left;
+    line-height: 1.6;
+}
+.md{width: 150px; margin-bottom: 10px;}
+
+@keyframes slideInUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Slide 4: Intro Text Styles */
+.carousel-intro-text {
+    margin-bottom: 25px; /* Space between text and carousel */
+    animation: slideInDown 1s ease-out forwards;
+    padding: 0 15px;
+    box-sizing: border-box;
+}
+.carousel-intro-text h3 {
+    color: #ff74a4;
+    margin-bottom: 10px;
+    font-size: 1.6rem;
+}
+.carousel-intro-text p {
+    color: #5D4363;
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+@keyframes slideInDown {
+    from { transform: translateY(-30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+
+/* Slide 4: Image Carousel Styles */
+.carousel-container {
+    height: 500px;
+    perspective: 1500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.carousel {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    transform-style: preserve-3d;
+    /* UPDATED: Increased animation duration for smoother rotation */
+    animation: rotateCarousel 60s linear infinite;
+    transform: rotateY(0deg);
+}
+.carousel-centerpiece {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: #ff74a4;
+    font-weight: 600;
+    font-size: 1.5rem;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+.carousel-item {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+.carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+@keyframes rotateCarousel {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(360deg); }
+}
